@@ -1,9 +1,13 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langserve import add_routes
 from fastapi import FastAPI
-from xinghuo_model import get_answer
+from app.xinghuo_model import get_answer
 
 app = FastAPI(title="PocketInterviewer-LangServe")
+
+@app.post("/ask")
+async def ask_question(topic: str):
+    return await get_spark_response(topic)
 
 async def get_spark_response(topic: str):
     messages = [

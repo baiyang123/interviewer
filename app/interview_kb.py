@@ -8,6 +8,7 @@ BASE_DIR = Path(__file__).parent.parent / "data"   # 放 PDF/MD 题库
 @mcp.tool()
 def list_pdfs() -> list[str]:
     """返回题库中所有 PDF 文件名"""
+    print([p.name for p in BASE_DIR.glob("*.pdf")])
     return [p.name for p in BASE_DIR.glob("*.pdf")]
 
 @mcp.tool()
